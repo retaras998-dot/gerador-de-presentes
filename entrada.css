@@ -2,113 +2,129 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
-  min-height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Fredoka', sans-serif;
 }
 
 body {
-  font-family: 'Fredoka', sans-serif;
-  background: #fff0f7;
+    overflow: hidden;
+    background: #fff0f7;
 }
-
 
 .tela-entrada {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
-    background: url("img.principal.png") center center / cover no-repeat;
 }
 
-.conteudo-entrada {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    min-height: 100vh;
-    padding: 40px 20px 90px;
-}
-
+/* IMAGEM DE FUNDO */
 .imagem-entrada {
-    display: none;
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
 }
 
+.imagem-entrada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ÁREA DO BOTÃO */
+.conteudo-entrada {
+    position: absolute;
+    left: 50%;
+    top: 81%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* BOTÃO COMEÇAR */
 .botao-comecar {
     position: relative;
-    z-index: 2;
-}
-
-.creditos {
-    position: absolute;
-    z-index: 2;
-    bottom: 18px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-}
-
-.botao-comecar {
-  padding: 18px 42px;
-  border: 3px solid white;
-  border-radius: 22px;
-  background: #d94b91;
-  color: white;
-  box-shadow: 0 8px 0 #b52f75, 0 12px 25px #b52f7533;
-  font: inherit;
-  font-size: clamp(22px, 4vw, 32px);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
+    z-index: 10;
+    padding: 18px 42px;
+    border: 3px solid white;
+    border-radius: 22px;
+    background: #d94b91;
+    color: white;
+    box-shadow: 0 6px 0 #a82c68;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(22px, 4vw, 27px);
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s, background 0.2s;
 }
 
 .botao-comecar span {
-  margin-left: 8px;
+    margin-left: 8px;
 }
 
 .botao-comecar:hover {
-  transform: translateY(-3px);
-  background: #b52f75;
+    transform: scale(1.05);
+    background: #b52f75;
 }
 
+/* CRÉDITOS */
 .creditos {
-  position: absolute;
-  right: 15px;
-  bottom: 18px;
-  left: 15px;
-  color: #a43b70;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-align: center;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    white-space: nowrap;
 }
 
-body.entrando-no-mundo .conteudo-entrada {
-  transform: scale(1.08);
-  opacity: 0;
-  transition: 0.7s ease;
+/* CELULAR */
+@media (max-width: 768px) {
+    .conteudo-entrada {
+        top: 87%;
+    }
+
+    .botao-comecar {
+        padding: 14px 35px;
+        font-size: 23px;
+    }
+
+    .creditos {
+        bottom: 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
 }
 
-@media (max-width: 600px) {
-  .conteudo-entrada {
-    min-height: 70vh;
-  }
-
-  .botao-comecar {
-    padding: 16px 32px;
-  }
+/* ANIMAÇÃO */
+body.entrando-no-mundo .tela-entrada {
+    animation: sairEntrada 0.8s forwards;
 }
 
-.imagem-entrada {
-    display: block;
-    width: 300px;
-    max-width: 80%;
-    max-height: 40vh;
-    object-fit: contain;
-    margin: 0 auto 15px;
+@keyframes sairEntrada {
+    to {
+        opacity: 0;
+        transform: scale(1.05);
+    }
 }

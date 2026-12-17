@@ -5,7 +5,8 @@ const flores = [
   { nome: "Girassol", preco: 12 },
   { nome: "Flor de chocolate", preco: 13 },
   { nome: "Margarida", preco: 7 },
-  { nome: "Plumeria", preco: 5 }
+  { nome: "Plumeria", preco: 5 },
+  { nome: "Lírio", preco: 12 },
 ];
 
 const embalagens = [
